@@ -1,0 +1,1942 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patinhas do Bem — Resgate de Cães de Rua</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+/* ========== RESET E VARIÁVEIS ========== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --primaria: #f97316;
+  --primaria-escura: #ea580c;
+  --texto: #1f2937;
+  --cinza: #6b7280;
+  --fundo: #fff7ed;
+  --branco: #ffffff;
+  --sucesso: #16a34a;
+  --perigo: #dc2626;
+  --aviso: #eab308;
+  --sidebar: #1f2937;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  color: var(--texto);
+  background: var(--branco);
+  line-height: 1.6;
+}
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+/* ========== HEADER ========== */
+.header {
+  background: var(--branco);
+  box-shadow: 0 2px 10px rgba(0,0,0,.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+}
+.logo {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--primaria);
+  text-decoration: none;
+  cursor: pointer;
+}
+.menu { display: flex; gap: 25px; list-style: none; align-items: center; }
+.menu a {
+  color: var(--texto);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color .2s;
+  cursor: pointer;
+}
+.menu a:hover, .menu a.ativo { color: var(--primaria); }
+.btn-doar {
+  background: var(--primaria);
+  color: #fff !important;
+  padding: 8px 18px;
+  border-radius: 999px;
+}
+.btn-doar:hover { background: var(--primaria-escura); }
+.saudacao {
+  font-size: .85rem;
+  color: var(--cinza);
+  background: var(--fundo);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-weight: 500;
+}
+
+/* ========== HERO ========== */
+.hero { background: linear-gradient(135deg, var(--fundo), #ffedd5); padding: 60px 0; }
+.hero-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+.hero h1 { font-size: 2.8rem; line-height: 1.2; margin-bottom: 20px; }
+.hero h1 span { color: var(--primaria); }
+.hero p { color: var(--cinza); margin-bottom: 25px; font-size: 1.1rem; }
+.hero-botoes { display: flex; gap: 15px; flex-wrap: wrap; }
+.hero-img img {
+  width: 100%;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(249,115,22,.25);
+}
+
+/* ========== BOTÕES ========== */
+.btn {
+  display: inline-block;
+  padding: 12px 28px;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all .2s;
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+  font-size: 1rem;
+  text-align: center;
+}
+.btn-primary { background: var(--primaria); color: #fff; }
+.btn-primary:hover { background: var(--primaria-escura); transform: translateY(-2px); }
+.btn-outline { border: 2px solid var(--primaria); color: var(--primaria); background: transparent; }
+.btn-outline:hover { background: var(--primaria); color: #fff; }
+.btn-full { width: 100%; }
+
+/* ========== STATS ========== */
+.stats { padding: 60px 0; background: #fff; }
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; text-align: center; }
+.stat-card h3 { font-size: 2.5rem; color: var(--primaria); font-weight: 700; }
+.stat-card p { color: var(--cinza); }
+
+/* ========== COMO AJUDAR ========== */
+.como-ajudar { padding: 60px 0; text-align: center; }
+.como-ajudar h2 { font-size: 2rem; margin-bottom: 40px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 25px; }
+.card {
+  background: #fff;
+  padding: 30px 20px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,.06);
+  transition: transform .2s;
+}
+.card:hover { transform: translateY(-5px); }
+.card .icone { font-size: 2.5rem; }
+.card h3 { margin: 15px 0 10px; }
+.card p { color: var(--cinza); margin-bottom: 15px; }
+
+/* ========== DEPOIMENTOS ========== */
+.depoimentos { background: var(--fundo); padding: 60px 0; }
+.depoimentos h2 { text-align: center; margin-bottom: 40px; }
+.depo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 20px; }
+.depo-card {
+  background: #fff;
+  padding: 25px;
+  border-radius: 16px;
+  border-left: 5px solid var(--primaria);
+  box-shadow: 0 4px 20px rgba(0,0,0,.06);
+}
+.depo-card p { font-style: italic; margin-bottom: 10px; }
+
+/* ========== DOAÇÃO ========== */
+.doacao {
+  background: linear-gradient(135deg, var(--primaria), var(--primaria-escura));
+  color: #fff;
+  padding: 60px 0;
+  text-align: center;
+}
+.doacao-box h2 { font-size: 2rem; margin-bottom: 15px; }
+.valores { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; margin: 25px 0; }
+.valor {
+  background: #fff;
+  color: var(--primaria);
+  border: none;
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: transform .2s;
+}
+.valor:hover { transform: scale(1.1); }
+.valor.selecionado { background: #fef3c7; box-shadow: 0 0 0 3px #fff inset; }
+.pix { font-size: 1.1rem; margin-top: 10px; }
+
+/* ========== SEÇÕES DE PÁGINA ========== */
+.pagina { display: none; }
+.pagina.ativa { display: block; }
+
+.secao-adocao { padding: 50px 20px; }
+.secao-adocao h1 { text-align: center; font-size: 2.2rem; }
+.subtitulo { text-align: center; color: var(--cinza); margin: 10px 0 40px; }
+
+/* ========== FILTROS ========== */
+.filtros { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; margin-bottom: 40px; }
+.filtros input, .filtros select {
+  padding: 12px 18px;
+  border: 1px solid #ddd;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 1rem;
+  min-width: 220px;
+}
+
+/* ========== GALERIA ========== */
+.galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px,1fr)); gap: 25px; }
+.cao-card {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,.08);
+  cursor: pointer;
+  transition: transform .25s;
+}
+.cao-card:hover { transform: translateY(-6px); }
+.cao-card img { width: 100%; height: 220px; object-fit: cover; }
+.cao-info { padding: 20px; }
+.cao-info h3 { margin-bottom: 6px; }
+.cao-info .tags { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.tag {
+  background: var(--fundo);
+  color: var(--primaria-escura);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: .8rem;
+  font-weight: 600;
+}
+
+/* ========== MODAL ========== */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.7);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+.modal.ativo { display: flex; }
+.modal-content {
+  background: #fff;
+  border-radius: 20px;
+  max-width: 500px;
+  width: 100%;
+  padding: 30px;
+  position: relative;
+  text-align: center;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.modal-content img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+.fechar {
+  position: absolute;
+  top: 12px;
+  right: 20px;
+  font-size: 2rem;
+  cursor: pointer;
+  color: #888;
+  font-weight: 300;
+  line-height: 1;
+}
+
+/* ========== FORMULÁRIO ========== */
+.secao-form { padding: 50px 20px; max-width: 700px; margin: 0 auto; }
+.secao-form h1 { text-align: center; font-size: 2rem; }
+.form-card {
+  background: #fff;
+  padding: 35px;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0,0,0,.1);
+  margin-top: 30px;
+}
+.campo { margin-bottom: 20px; }
+.campo label { display: block; margin-bottom: 6px; font-weight: 600; color: var(--texto); }
+.campo input, .campo select, .campo textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border: 2px solid #e5e7eb;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 1rem;
+  transition: border-color .2s;
+}
+.campo input:focus, .campo select:focus, .campo textarea:focus {
+  outline: none;
+  border-color: var(--primaria);
+}
+.mensagem-sucesso {
+  background: #dcfce7;
+  color: var(--sucesso);
+  padding: 25px;
+  border-radius: 16px;
+  text-align: center;
+  margin-top: 30px;
+}
+
+/* ========== SOBRE ========== */
+.secao-sobre { padding: 50px 20px; }
+
+/* ========== FOOTER ========== */
+.footer {
+  background: #1f2937;
+  color: #d1d5db;
+  padding: 50px 0 20px;
+  margin-top: 60px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+  gap: 30px;
+  margin-bottom: 30px;
+}
+.footer h4 { color: #fff; margin-bottom: 15px; }
+.footer ul { list-style: none; }
+.footer ul li { margin-bottom: 8px; }
+.footer a { color: #d1d5db; text-decoration: none; cursor: pointer; }
+.footer a:hover { color: var(--primaria); }
+.copy { text-align: center; border-top: 1px solid #374151; padding-top: 20px; font-size: .9rem; }
+
+/* ========== RESPONSIVO ========== */
+@media (max-width: 768px) {
+  .hero-content { grid-template-columns: 1fr; text-align: center; }
+  .hero h1 { font-size: 2rem; }
+  .hero-botoes { justify-content: center; }
+  .stats-grid { grid-template-columns: repeat(2,1fr); }
+  .menu { gap: 12px; font-size: .9rem; }
+  .menu li:nth-child(4) { display: none; }
+}
+
+/* ================================================================
+   LOGIN E CADASTRO DO SITE
+================================================================ */
+#tela-login-site, #tela-cadastro-site {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--primaria), var(--primaria-escura));
+  padding: 20px;
+}
+.login-card {
+  background: #fff;
+  padding: 40px 35px;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.3);
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+}
+.login-card.largo { max-width: 500px; }
+.logo-login {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+.login-card h1 {
+  color: var(--primaria);
+  margin-bottom: 8px;
+  font-size: 1.6rem;
+}
+.login-card > p {
+  color: var(--cinza);
+  margin-bottom: 25px;
+  font-size: .9rem;
+}
+
+/* ========== CAMPO DE SENHA COM OLHO ========== */
+.campo-senha {
+  position: relative;
+  margin-bottom: 15px;
+}
+.campo-senha input {
+  width: 100%;
+  padding: 12px 45px 12px 15px;
+  border: 2px solid #e5e7eb;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 1rem;
+  margin-bottom: 0;
+}
+.campo-senha input:focus {
+  outline: none;
+  border-color: var(--primaria);
+}
+.btn-olho {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  font-size: 1.15rem;
+  line-height: 1;
+  color: #9ca3af;
+  border-radius: 6px;
+  transition: color .2s, background .2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-olho:hover {
+  color: var(--primaria);
+  background: #fef3c7;
+}
+
+.login-card input:not(.campo-senha input) {
+  width: 100%;
+  padding: 12px 15px;
+  border: 2px solid #e5e7eb;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 1rem;
+  margin-bottom: 15px;
+}
+.login-card input:not(.campo-senha input):focus {
+  outline: none;
+  border-color: var(--primaria);
+}
+.login-card button.principal {
+  width: 100%;
+  padding: 13px;
+  background: var(--primaria);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background .2s;
+  margin-top: 5px;
+}
+.login-card button.principal:hover {
+  background: var(--primaria-escura);
+}
+.login-site-erro {
+  background: #fee2e2;
+  color: var(--perigo);
+  padding: 10px;
+  border-radius: 8px;
+  font-size: .85rem;
+  margin-bottom: 15px;
+  display: none;
+  text-align: left;
+}
+.login-site-erro.ativo { display: block; }
+.login-site-sucesso {
+  background: #dcfce7;
+  color: var(--sucesso);
+  padding: 10px;
+  border-radius: 8px;
+  font-size: .85rem;
+  margin-bottom: 15px;
+  display: none;
+  text-align: left;
+}
+.login-site-sucesso.ativo { display: block; }
+.link-admin-login {
+  margin-top: 18px;
+  font-size: .8rem;
+  color: var(--cinza) !important;
+}
+.link-admin-login a, .link-cadastro a {
+  color: var(--primaria);
+  cursor: pointer;
+  font-weight: 600;
+}
+.link-admin-login a:hover, .link-cadastro a:hover {
+  text-decoration: underline;
+}
+.link-cadastro {
+  margin-top: 15px;
+  font-size: .9rem;
+  color: var(--cinza) !important;
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 0;
+}
+.form-row .campo-senha { margin-bottom: 15px; }
+@media (max-width: 500px) {
+  .form-row { grid-template-columns: 1fr; }
+}
+
+body.nao-logado #site,
+body.nao-logado #tela-cadastro-site { display: none; }
+body.nao-logado #tela-login-site { display: flex; }
+body:not(.nao-logado) #tela-login-site,
+body:not(.nao-logado) #tela-cadastro-site { display: none; }
+
+body.mostrando-cadastro #tela-login-site { display: none !important; }
+body.mostrando-cadastro #tela-cadastro-site { display: flex !important; }
+
+/* ================================================================
+   PAINEL ADMIN
+================================================================ */
+#admin { display: none; min-height: 100vh; background: #f3f4f6; }
+body.modo-admin #site,
+body.modo-admin #tela-login-site,
+body.modo-admin #tela-cadastro-site { display: none !important; }
+body.modo-admin #admin { display: block; }
+
+#tela-login-admin {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--primaria), var(--primaria-escura));
+  padding: 20px;
+}
+.login-card-admin {
+  background: #fff;
+  padding: 40px 35px;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.3);
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+}
+.login-card-admin h1 { color: var(--primaria); margin-bottom: 8px; font-size: 1.6rem; }
+.login-card-admin p { color: var(--cinza); margin-bottom: 25px; font-size: .9rem; }
+.login-card-admin input {
+  width: 100%;
+  padding: 12px 15px;
+  border: 2px solid #e5e7eb;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 1rem;
+  margin-bottom: 15px;
+}
+.login-card-admin input:focus { outline: none; border-color: var(--primaria); }
+.login-card-admin button.principal {
+  width: 100%;
+  padding: 13px;
+  background: var(--primaria);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background .2s;
+}
+.login-card-admin button.principal:hover { background: var(--primaria-escura); }
+.login-erro {
+  background: #fee2e2;
+  color: var(--perigo);
+  padding: 10px;
+  border-radius: 8px;
+  font-size: .85rem;
+  margin-bottom: 15px;
+  display: none;
+}
+.login-erro.ativo { display: block; }
+
+#painel-admin { display: none; min-height: 100vh; }
+#painel-admin.ativo { display: flex; }
+
+.sidebar {
+  width: 250px;
+  background: var(--sidebar);
+  color: #d1d5db;
+  padding: 25px 0;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  z-index: 100;
+  transition: transform .3s;
+}
+.sidebar h2 {
+  color: #fff;
+  padding: 0 25px 20px;
+  font-size: 1.2rem;
+  border-bottom: 1px solid #374151;
+  margin-bottom: 15px;
+}
+.sidebar nav { flex: 1; }
+.sidebar nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 25px;
+  color: #d1d5db;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+  font-size: .95rem;
+}
+.sidebar nav a:hover { background: #374151; color: #fff; }
+.sidebar nav a.ativo { background: var(--primaria); color: #fff; }
+.sidebar .sair {
+  padding: 13px 25px;
+  color: #f87171;
+  cursor: pointer;
+  border-top: 1px solid #374151;
+  margin-top: auto;
+  font-size: .95rem;
+}
+.sidebar .sair:hover { background: #374151; }
+
+.conteudo-admin {
+  flex: 1;
+  margin-left: 250px;
+  padding: 30px;
+  min-height: 100vh;
+}
+.topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+.topo h1 { font-size: 1.8rem; }
+.topo .usuario {
+  background: #fff;
+  padding: 8px 16px;
+  border-radius: 999px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.06);
+  font-size: .9rem;
+}
+
+.secao-admin { display: none; }
+.secao-admin.ativa { display: block; }
+
+.stats-grid-admin {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+.stat-box {
+  background: #fff;
+  padding: 22px;
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(0,0,0,.06);
+  border-left: 4px solid var(--primaria);
+}
+.stat-box h3 { font-size: 2rem; color: var(--primaria); }
+.stat-box p { color: var(--cinza); font-size: .9rem; }
+
+.tabela-wrapper {
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(0,0,0,.06);
+  overflow: hidden;
+  margin-bottom: 25px;
+}
+.tabela-header {
+  padding: 18px 22px;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.tabela-header h2 { font-size: 1.1rem; }
+.tabela-wrapper table { width: 100%; border-collapse: collapse; }
+.tabela-wrapper thead { background: #f9fafb; }
+.tabela-wrapper th, .tabela-wrapper td { padding: 13px 18px; text-align: left; font-size: .9rem; }
+.tabela-wrapper th { color: var(--cinza); font-weight: 600; text-transform: uppercase; font-size: .75rem; letter-spacing: .5px; }
+.tabela-wrapper tbody tr { border-top: 1px solid #f3f4f6; }
+.tabela-wrapper tbody tr:hover { background: #fef3c7; }
+.tabela-wrapper td img { width: 50px; height: 50px; object-fit: cover; border-radius: 8px; }
+
+.btn-admin {
+  display: inline-block;
+  padding: 9px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: .85rem;
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+  transition: all .2s;
+  text-decoration: none;
+}
+.btn-admin.btn-primary { background: var(--primaria); color: #fff; }
+.btn-admin.btn-primary:hover { background: var(--primaria-escura); }
+.btn-admin.btn-perigo { background: var(--perigo); color: #fff; }
+.btn-admin.btn-perigo:hover { background: #b91c1c; }
+.btn-admin.btn-sucesso { background: var(--sucesso); color: #fff; }
+.btn-admin.btn-sucesso:hover { background: #15803d; }
+.btn-admin.btn-cinza { background: #e5e7eb; color: var(--texto); }
+.btn-admin.btn-cinza:hover { background: #d1d5db; }
+.btn-admin.btn-sm { padding: 6px 12px; font-size: .8rem; }
+
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: .75rem;
+  font-weight: 600;
+}
+.badge-pendente { background: #fef3c7; color: #92400e; }
+.badge-ok { background: #dcfce7; color: #166534; }
+.badge-urgente { background: #fee2e2; color: #991b1b; }
+.badge-adotado { background: #dbeafe; color: #1e40af; }
+
+.modal-admin {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.7);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+.modal-admin.ativo { display: flex; }
+.modal-box {
+  background: #fff;
+  border-radius: 16px;
+  max-width: 550px;
+  width: 100%;
+  padding: 30px;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+}
+.modal-box h2 { margin-bottom: 20px; }
+.modal-box .fechar {
+  position: absolute;
+  top: 15px; right: 20px;
+  font-size: 1.8rem;
+  cursor: pointer;
+  color: #888;
+}
+.vazio {
+  text-align: center;
+  padding: 50px 20px;
+  color: var(--cinza);
+}
+.vazio .icone { font-size: 3rem; display: block; margin-bottom: 10px; }
+
+.toast {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background: var(--sucesso);
+  color: #fff;
+  padding: 14px 22px;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0,0,0,.2);
+  transform: translateY(150%);
+  transition: transform .3s;
+  z-index: 2000;
+  font-weight: 500;
+}
+.toast.ativo { transform: translateY(0); }
+.toast.erro { background: var(--perigo); }
+
+.menu-toggle-admin {
+  display: none;
+  background: var(--primaria);
+  color: #fff;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+
+@media (max-width: 768px) {
+  #painel-admin .sidebar { transform: translateX(-100%); }
+  #painel-admin .sidebar.aberta { transform: translateX(0); }
+  #painel-admin .conteudo-admin { margin-left: 0; padding: 20px; }
+  #painel-admin .menu-toggle-admin { display: block; }
+  .tabela-wrapper table { font-size: .8rem; }
+  .tabela-wrapper th, .tabela-wrapper td { padding: 10px 12px; }
+}
+</style>
+</head>
+<body class="nao-logado">
+
+<!-- ================================================================
+     LOGIN DO SITE
+================================================================ -->
+<div id="tela-login-site">
+  <div class="login-card">
+    <div class="logo-login">🐾</div>
+    <h1>Patinhas do Bem</h1>
+    <p>Bem-vindo! Entre na sua conta para continuar.</p>
+    <div id="login-site-erro" class="login-site-erro"></div>
+    <div id="login-site-sucesso" class="login-site-sucesso"></div>
+    <input type="email" id="site-email" placeholder="E-mail" autocomplete="email">
+
+    <div class="campo-senha">
+      <input type="password" id="site-senha" placeholder="Senha" autocomplete="current-password">
+      <button type="button" class="btn-olho" onclick="toggleSenha('site-senha', this)" title="Mostrar/ocultar senha">👁️</button>
+    </div>
+
+    <button class="principal" onclick="entrarNoSite()">Entrar</button>
+    <p class="link-cadastro">Não tem conta? <a onclick="mostrarCadastro()">Criar conta</a></p>
+    <p class="link-admin-login">É da equipe? <a onclick="abrirAdminLogin()">Acessar painel admin</a></p>
+    <p style="margin-top:12px;font-size:.72rem;color:#9ca3af">Demo — e-mail: <strong>demo@patinhas.com</strong> · senha: <strong>visitante</strong></p>
+  </div>
+</div>
+
+<!-- ================================================================
+     CADASTRO DO SITE
+================================================================ -->
+<div id="tela-cadastro-site">
+  <div class="login-card largo">
+    <div class="logo-login">🐾</div>
+    <h1>Criar conta</h1>
+    <p>Cadastre-se para adotar, doar e acompanhar resgates.</p>
+    <div id="cadastro-erro" class="login-site-erro"></div>
+    <div class="form-row">
+      <input type="text" id="cad-nome" placeholder="Nome completo" autocomplete="name">
+      <input type="tel" id="cad-telefone" placeholder="Telefone/WhatsApp" autocomplete="tel">
+    </div>
+    <input type="email" id="cad-email" placeholder="E-mail" autocomplete="email">
+    <div class="form-row">
+      <div class="campo-senha">
+        <input type="password" id="cad-senha" placeholder="Senha (mín. 6)" autocomplete="new-password">
+        <button type="button" class="btn-olho" onclick="toggleSenha('cad-senha', this)" title="Mostrar/ocultar senha">👁️</button>
+      </div>
+      <div class="campo-senha">
+        <input type="password" id="cad-senha2" placeholder="Confirmar senha" autocomplete="new-password">
+        <button type="button" class="btn-olho" onclick="toggleSenha('cad-senha2', this)" title="Mostrar/ocultar senha">👁️</button>
+      </div>
+    </div>
+    <button class="principal" onclick="cadastrarCliente()">Criar conta</button>
+    <p class="link-cadastro">Já tem conta? <a onclick="mostrarLogin()">Fazer login</a></p>
+  </div>
+</div>
+
+<!-- ================================================================
+     SITE PÚBLICO
+================================================================ -->
+<div id="site">
+
+<header class="header">
+  <div class="container nav">
+    <a class="logo" onclick="mostrarPagina('inicio')">
+      <span>🐾</span> Patinhas do Bem
+    </a>
+    <nav>
+      <ul class="menu">
+        <li><a onclick="mostrarPagina('inicio')" class="link-menu ativo" data-pagina="inicio">Início</a></li>
+        <li><a onclick="mostrarPagina('adocao')" class="link-menu" data-pagina="adocao">Adoção</a></li>
+        <li><a onclick="mostrarPagina('denuncia')" class="link-menu" data-pagina="denuncia">Denunciar Resgate</a></li>
+        <li><a onclick="mostrarPagina('sobre')" class="link-menu" data-pagina="sobre">Sobre</a></li>
+        <li><span class="saudacao" id="saudacao-usuario">Olá!</span></li>
+        <li><a onclick="irParaDoacao()" class="btn-doar">Doar ❤️</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="pagina-inicio" class="pagina ativa">
+
+  <section class="hero">
+    <div class="container hero-content">
+      <div class="hero-text">
+        <h1>Todo cão merece um <span>lar cheio de amor</span>.</h1>
+        <p>Resgatamos, cuidamos e encontramos famílias para cães em situação de rua. Faça parte dessa história.</p>
+        <div class="hero-botoes">
+          <a onclick="mostrarPagina('adocao')" class="btn btn-primary">Quero Adotar 🐕</a>
+          <a onclick="mostrarPagina('denuncia')" class="btn btn-outline">Denunciar um Cão</a>
+        </div>
+      </div>
+      <div class="hero-img">
+        <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=600" alt="Cachorro feliz">
+      </div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="container stats-grid">
+      <div class="stat-card"><h3 class="counter" data-target="1240">0</h3><p>Cães resgatados</p></div>
+      <div class="stat-card"><h3 class="counter" data-target="980">0</h3><p>Adoções realizadas</p></div>
+      <div class="stat-card"><h3 class="counter" data-target="45">0</h3><p>Cães aguardando</p></div>
+      <div class="stat-card"><h3 class="counter" data-target="120">0</h3><p>Voluntários ativos</p></div>
+    </div>
+  </section>
+
+  <section class="como-ajudar container">
+    <h2>Como você pode ajudar</h2>
+    <div class="cards">
+      <div class="card">
+        <span class="icone">🏡</span><h3>Adote</h3>
+        <p>Dê um lar para um cão resgatado e transforme duas vidas.</p>
+        <a onclick="mostrarPagina('adocao')" class="btn btn-primary">Ver cães</a>
+      </div>
+      <div class="card">
+        <span class="icone">💰</span><h3>Doe</h3>
+        <p>Ajude com ração, medicamentos e tratamentos veterinários.</p>
+        <a onclick="irParaDoacao()" class="btn btn-primary">Doar agora</a>
+      </div>
+      <div class="card">
+        <span class="icone">📢</span><h3>Denuncie</h3>
+        <p>Viu um cão em situação de rua? Nos avise pelo formulário.</p>
+        <a onclick="mostrarPagina('denuncia')" class="btn btn-primary">Denunciar</a>
+      </div>
+      <div class="card">
+        <span class="icone">🤝</span><h3>Seja Voluntário</h3>
+        <p>Participe de resgates, lares temporários e feiras de adoção.</p>
+        <a onclick="mostrarPagina('sobre')" class="btn btn-primary">Participar</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="depoimentos">
+    <div class="container">
+      <h2>Histórias que aquecem o coração</h2>
+      <div class="depo-grid">
+        <div class="depo-card"><p>"Adotei a Mel e ela mudou minha vida. Hoje somos inseparáveis!"</p><strong>— Marina S.</strong></div>
+        <div class="depo-card"><p>"Ver um cão resgatado ganhar um lar é a melhor sensação do mundo."</p><strong>— Voluntário Carlos</strong></div>
+        <div class="depo-card"><p>"A equipe foi incrível no processo de adoção. Recomendo demais!"</p><strong>— Família Oliveira</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="doar" class="doacao">
+    <div class="container doacao-box">
+      <h2>Ajude com qualquer valor ❤️</h2>
+      <p>Cada R$ 1,00 se transforma em ração, vacina e carinho para um cão resgatado.</p>
+      <div class="valores">
+        <button class="valor" data-valor="10">R$ 10</button>
+        <button class="valor" data-valor="25">R$ 25</button>
+        <button class="valor" data-valor="50">R$ 50</button>
+        <button class="valor" data-valor="100">R$ 100</button>
+      </div>
+      <p class="pix">Chave PIX: <strong>contato@patinhasdobem.org</strong></p>
+    </div>
+  </section>
+
+</main>
+
+<main id="pagina-adocao" class="pagina">
+  <section class="container secao-adocao">
+    <h1>Encontre seu novo melhor amigo 🐾</h1>
+    <p class="subtitulo">Todos os cães são vacinados, castrados e vermifugados.</p>
+
+    <div class="filtros">
+      <input type="text" id="busca" placeholder="🔍 Buscar por nome...">
+      <select id="filtro-porte">
+        <option value="">Todos os portes</option>
+        <option value="Pequeno">Pequeno</option>
+        <option value="Médio">Médio</option>
+        <option value="Grande">Grande</option>
+      </select>
+      <select id="filtro-idade">
+        <option value="">Todas as idades</option>
+        <option value="Filhote">Filhote</option>
+        <option value="Adulto">Adulto</option>
+        <option value="Idoso">Idoso</option>
+      </select>
+    </div>
+
+    <div id="galeria" class="galeria"></div>
+  </section>
+</main>
+
+<main id="pagina-denuncia" class="pagina">
+  <section class="container secao-form">
+    <h1>Viu um cão em perigo? 🆘</h1>
+    <p class="subtitulo">Preencha o formulário. Nossa equipe entrará em contato em até 24h.</p>
+
+    <form id="form-denuncia" class="form-card">
+      <div class="campo">
+        <label for="nome">Seu nome *</label>
+        <input type="text" id="nome" name="nome" required>
+      </div>
+      <div class="campo">
+        <label for="telefone">Telefone/WhatsApp *</label>
+        <input type="tel" id="telefone" name="telefone" placeholder="(11) 99999-9999" required>
+      </div>
+      <div class="campo">
+        <label for="local">Local do cão *</label>
+        <input type="text" id="local" name="local" placeholder="Rua, bairro, referência" required>
+      </div>
+      <div class="campo">
+        <label for="situacao">Situação do animal *</label>
+        <select id="situacao" name="situacao" required>
+          <option value="">Selecione...</option>
+          <option value="ferido">Ferido</option>
+          <option value="desnutrido">Desnutrido</option>
+          <option value="abandonado">Abandonado</option>
+          <option value="atropelado">Atropelado</option>
+          <option value="maus-tratos">Maus-tratos</option>
+          <option value="outro">Outro</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="descricao">Descreva o que você viu *</label>
+        <textarea id="descricao" name="descricao" rows="5" required></textarea>
+      </div>
+      <div class="campo">
+        <label for="foto">Foto do animal (opcional)</label>
+        <input type="file" id="foto" name="foto" accept="image/*">
+      </div>
+      <button type="submit" class="btn btn-primary btn-full">Enviar Denúncia 🚨</button>
+    </form>
+
+    <div id="mensagem-sucesso" class="mensagem-sucesso" style="display:none;">
+      <h3>✅ Denúncia enviada com sucesso!</h3>
+      <p>Nossa equipe entrará em contato em breve. Obrigado por ajudar!</p>
+      <button class="btn btn-primary" style="margin-top:15px" onclick="novaDenuncia()">Fazer outra denúncia</button>
+    </div>
+  </section>
+</main>
+
+<main id="pagina-sobre" class="pagina">
+  <section class="container secao-sobre">
+    <h1 style="text-align:center;font-size:2.2rem">Nossa Missão 🐾</h1>
+    <p class="subtitulo">Resgatar, cuidar e encontrar lares amorosos para cães em situação de rua desde 2018.</p>
+
+    <div class="cards" style="margin-top:40px">
+      <div class="card">
+        <span class="icone">🎯</span><h3>Missão</h3>
+        <p>Reduzir o abandono animal por meio do resgate, castração e adoção responsável.</p>
+      </div>
+      <div class="card">
+        <span class="icone">👁️</span><h3>Visão</h3>
+        <p>Um mundo onde nenhum cão precise viver nas ruas sem cuidado e amor.</p>
+      </div>
+      <div class="card">
+        <span class="icone">💛</span><h3>Valores</h3>
+        <p>Empatia, transparência, respeito aos animais e compromisso com a comunidade.</p>
+      </div>
+    </div>
+
+    <h2 style="margin-top:60px;text-align:center">Como funciona o resgate</h2>
+    <div class="cards" style="margin-top:30px">
+      <div class="card"><span class="icone">📢</span><h3>1. Denúncia</h3><p>Recebemos avisos pelo site.</p></div>
+      <div class="card"><span class="icone">🚑</span><h3>2. Resgate</h3><p>Nossa equipe vai ao local.</p></div>
+      <div class="card"><span class="icone">🏥</span><h3>3. Tratamento</h3><p>Veterinário e reabilitação.</p></div>
+      <div class="card"><span class="icone">🏡</span><h3>4. Adoção</h3><p>Encontramos uma família.</p></div>
+    </div>
+  </section>
+</main>
+
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <span class="fechar" onclick="fecharModal()">&times;</span>
+    <img id="modal-img" src="" alt="">
+    <h2 id="modal-nome"></h2>
+    <p id="modal-info"></p>
+    <p id="modal-desc"></p>
+    <a href="#" class="btn btn-primary" id="modal-adotar" target="_blank">Quero Adotar</a>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>
+      <h4>🐾 Patinhas do Bem</h4>
+      <p>Resgatando vidas desde 2018.</p>
+    </div>
+    <div>
+      <h4>Links</h4>
+      <ul>
+        <li><a onclick="mostrarPagina('inicio')">Início</a></li>
+        <li><a onclick="mostrarPagina('adocao')">Adoção</a></li>
+        <li><a onclick="mostrarPagina('denuncia')">Denúncia</a></li>
+        <li><a onclick="mostrarPagina('sobre')">Sobre</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contato</h4>
+      <p>📧 contato@patinhasdobem.org</p>
+      <p>📱 (11) 99999-9999</p>
+      <p>📍 São Paulo - SP</p>
+    </div>
+  </div>
+  <p class="copy">
+    © 2026 Patinhas do Bem. Todos os direitos reservados. ·
+    <a onclick="abrirAdminLogin()" style="cursor:pointer;color:#9ca3af">Admin</a> ·
+    <a onclick="sairDoSite()" style="cursor:pointer;color:#9ca3af">Sair</a>
+  </p>
+</footer>
+
+</div><!-- /#site -->
+
+<!-- ================================================================
+     PAINEL ADMIN
+================================================================ -->
+<div id="admin">
+
+  <div id="tela-login-admin">
+    <div class="login-card-admin">
+      <h1>🐾 Admin Patinhas</h1>
+      <p>Acesso restrito à equipe</p>
+      <div id="login-erro" class="login-erro">Usuário ou senha incorretos.</div>
+      <input type="text" id="login-user" placeholder="Usuário" autocomplete="username">
+      <div class="campo-senha">
+        <input type="password" id="login-pass" placeholder="Senha" autocomplete="current-password">
+        <button type="button" class="btn-olho" onclick="toggleSenha('login-pass', this)" title="Mostrar/ocultar senha">👁️</button>
+      </div>
+      <button class="principal" onclick="fazerLogin()">Entrar</button>
+      <p style="margin-top:15px;font-size:.75rem;color:#9ca3af">Demo: admin / patinhas123</p>
+      <p style="margin-top:10px"><a onclick="fecharAdmin()" style="cursor:pointer;color:var(--primaria);font-size:.85rem">← Voltar ao site</a></p>
+    </div>
+  </div>
+
+  <div id="painel-admin">
+    <aside class="sidebar" id="sidebar">
+      <h2>🐾 Patinhas Admin</h2>
+      <nav>
+        <a class="link-admin ativo" data-secao="dashboard" onclick="mostrarSecao('dashboard')">📊 Dashboard</a>
+        <a class="link-admin" data-secao="caes" onclick="mostrarSecao('caes')">🐕 Cães</a>
+        <a class="link-admin" data-secao="denuncias" onclick="mostrarSecao('denuncias')">🚨 Denúncias</a>
+        <a class="link-admin" data-secao="clientes" onclick="mostrarSecao('clientes')">👥 Clientes</a>
+        <a class="link-admin" data-secao="doacoes" onclick="mostrarSecao('doacoes')">💰 Doações</a>
+        <a class="link-admin" data-secao="config" onclick="mostrarSecao('config')">⚙️ Configurações</a>
+      </nav>
+      <div class="sair" onclick="sairAdmin()">🚪 Sair</div>
+    </aside>
+
+    <main class="conteudo-admin">
+      <div class="topo">
+        <button class="menu-toggle-admin" onclick="toggleMenu()">☰</button>
+        <h1 id="titulo-secao">Dashboard</h1>
+        <span class="usuario">👤 <strong id="nome-usuario">admin</strong></span>
+      </div>
+
+      <section id="secao-dashboard" class="secao-admin ativa">
+        <div class="stats-grid-admin">
+          <div class="stat-box"><h3 id="stat-caes">0</h3><p>Cães cadastrados</p></div>
+          <div class="stat-box"><h3 id="stat-disponiveis">0</h3><p>Disponíveis p/ adoção</p></div>
+          <div class="stat-box"><h3 id="stat-denuncias">0</h3><p>Denúncias recebidas</p></div>
+          <div class="stat-box"><h3 id="stat-clientes">0</h3><p>Clientes cadastrados</p></div>
+          <div class="stat-box"><h3 id="stat-doacoes">R$ 0</h3><p>Total doado (demo)</p></div>
+        </div>
+        <div class="tabela-wrapper">
+          <div class="tabela-header"><h2>🕒 Últimas denúncias</h2></div>
+          <div id="ultimas-denuncias"></div>
+        </div>
+      </section>
+
+      <section id="secao-caes" class="secao-admin">
+        <div class="tabela-wrapper">
+          <div class="tabela-header">
+            <h2>🐕 Cães cadastrados</h2>
+            <button class="btn-admin btn-primary" onclick="abrirModalCao()">+ Novo cão</button>
+          </div>
+          <div id="tabela-caes"></div>
+        </div>
+      </section>
+
+      <section id="secao-denuncias" class="secao-admin">
+        <div class="tabela-wrapper">
+          <div class="tabela-header">
+            <h2>🚨 Denúncias recebidas</h2>
+            <button class="btn-admin btn-cinza" onclick="limparDenuncias()">Limpar tudo</button>
+          </div>
+          <div id="tabela-denuncias"></div>
+        </div>
+      </section>
+
+      <section id="secao-clientes" class="secao-admin">
+        <div class="tabela-wrapper">
+          <div class="tabela-header">
+            <h2>👥 Clientes cadastrados</h2>
+            <button class="btn-admin btn-cinza" onclick="limparClientes()">Limpar tudo</button>
+          </div>
+          <div id="tabela-clientes"></div>
+        </div>
+      </section>
+
+      <section id="secao-doacoes" class="secao-admin">
+        <div class="tabela-wrapper">
+          <div class="tabela-header">
+            <h2>💰 Doações registradas</h2>
+            <button class="btn-admin btn-cinza" onclick="limparDoacoes()">Limpar tudo</button>
+          </div>
+          <div id="tabela-doacoes"></div>
+        </div>
+      </section>
+
+      <section id="secao-config" class="secao-admin">
+        <div class="tabela-wrapper" style="padding:25px">
+          <h2 style="margin-bottom:20px">⚙️ Configurações</h2>
+          <div class="campo">
+            <label>Chave PIX exibida no site</label>
+            <input type="text" id="cfg-pix" placeholder="contato@patinhasdobem.org">
+          </div>
+          <div class="campo">
+            <label>Número WhatsApp (somente dígitos, com DDI)</label>
+            <input type="text" id="cfg-whats" placeholder="5511999999999">
+          </div>
+          <div class="campo">
+            <label>E-mail de contato</label>
+            <input type="text" id="cfg-email" placeholder="contato@patinhasdobem.org">
+          </div>
+          <button class="btn-admin btn-primary" onclick="salvarConfig()">💾 Salvar configurações</button>
+          <button class="btn-admin btn-perigo" style="margin-left:10px" onclick="resetarTudo()">🗑️ Resetar todos os dados</button>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div id="modal-cao" class="modal-admin">
+  <div class="modal-box">
+    <span class="fechar" onclick="fecharModalCao()">&times;</span>
+    <h2 id="modal-cao-titulo">Novo cão</h2>
+    <input type="hidden" id="cao-id">
+    <div class="campo"><label>Nome *</label><input type="text" id="cao-nome"></div>
+    <div class="campo">
+      <label>Porte *</label>
+      <select id="cao-porte">
+        <option value="Pequeno">Pequeno</option>
+        <option value="Médio">Médio</option>
+        <option value="Grande">Grande</option>
+      </select>
+    </div>
+    <div class="campo">
+      <label>Idade *</label>
+      <select id="cao-idade">
+        <option value="Filhote">Filhote</option>
+        <option value="Adulto">Adulto</option>
+        <option value="Idoso">Idoso</option>
+      </select>
+    </div>
+    <div class="campo">
+      <label>Status</label>
+      <select id="cao-status">
+        <option value="disponivel">Disponível</option>
+        <option value="adotado">Adotado</option>
+        <option value="tratamento">Em tratamento</option>
+      </select>
+    </div>
+    <div class="campo"><label>URL da imagem</label><input type="text" id="cao-img" placeholder="https://..."></div>
+    <div class="campo"><label>Descrição</label><textarea id="cao-desc" rows="3"></textarea></div>
+    <button class="btn-admin btn-primary" onclick="salvarCao()">💾 Salvar</button>
+    <button class="btn-admin btn-cinza" style="margin-left:10px" onclick="fecharModalCao()">Cancelar</button>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+/* ================================================================
+   MOSTRAR/OCULTAR SENHA
+================================================================ */
+function toggleSenha(idInput, btn) {
+  const input = document.getElementById(idInput);
+  if (!input) return;
+  const visivel = input.type === 'text';
+  input.type = visivel ? 'password' : 'text';
+  btn.textContent = visivel ? '👁️' : '🙈';
+  btn.title = visivel ? 'Mostrar senha' : 'Ocultar senha';
+  input.focus();
+}
+
+/* ================================================================
+   CLIENTES — CADASTRO E LOGIN
+================================================================ */
+const KEY_CLIENTES = 'clientes';
+
+function getClientes() {
+  return JSON.parse(localStorage.getItem(KEY_CLIENTES) || '[]');
+}
+function setClientes(lista) {
+  localStorage.setItem(KEY_CLIENTES, JSON.stringify(lista));
+}
+
+(function seedClienteDemo() {
+  const lista = getClientes();
+  if (!lista.some(c => c.email === 'demo@patinhas.com')) {
+    lista.push({
+      id: Date.now(),
+      nome: 'Visitante Demo',
+      email: 'demo@patinhas.com',
+      telefone: '(11) 99999-9999',
+      senha: 'visitante',
+      data: new Date().toISOString()
+    });
+    setClientes(lista);
+  }
+})();
+
+function mostrarCadastro() {
+  document.body.classList.add('mostrando-cadastro');
+  document.getElementById('cadastro-erro').classList.remove('ativo');
+  document.getElementById('login-site-erro').classList.remove('ativo');
+  document.getElementById('login-site-sucesso').classList.remove('ativo');
+}
+function mostrarLogin() {
+  document.body.classList.remove('mostrando-cadastro');
+  document.getElementById('cadastro-erro').classList.remove('ativo');
+}
+
+function cadastrarCliente() {
+  const nome = document.getElementById('cad-nome').value.trim();
+  const tel = document.getElementById('cad-telefone').value.trim();
+  const email = document.getElementById('cad-email').value.trim().toLowerCase();
+  const senha = document.getElementById('cad-senha').value;
+  const senha2 = document.getElementById('cad-senha2').value;
+  const erro = document.getElementById('cadastro-erro');
+
+  const falhar = (msg) => {
+    erro.textContent = msg;
+    erro.classList.add('ativo');
+  };
+
+  if (nome.length < 3) return falhar('Informe seu nome completo.');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return falhar('E-mail inválido.');
+  if (tel.replace(/\D/g, '').length < 10) return falhar('Telefone inválido.');
+  if (senha.length < 6) return falhar('A senha deve ter pelo menos 6 caracteres.');
+  if (senha !== senha2) return falhar('As senhas não coincidem.');
+
+  const lista = getClientes();
+  if (lista.some(c => c.email === email)) {
+    return falhar('Este e-mail já está cadastrado.');
+  }
+
+  lista.push({
+    id: Date.now(),
+    nome, email, telefone: tel, senha,
+    data: new Date().toISOString()
+  });
+  setClientes(lista);
+
+  mostrarLogin();
+  const sucesso = document.getElementById('login-site-sucesso');
+  sucesso.textContent = '✅ Conta criada com sucesso! Faça login para entrar.';
+  sucesso.classList.add('ativo');
+
+  document.getElementById('site-email').value = email;
+  document.getElementById('site-senha').value = '';
+  document.getElementById('site-senha').focus();
+}
+
+function entrarNoSite() {
+  const email = document.getElementById('site-email').value.trim().toLowerCase();
+  const senha = document.getElementById('site-senha').value;
+  const erro = document.getElementById('login-site-erro');
+  const sucesso = document.getElementById('login-site-sucesso');
+
+  sucesso.classList.remove('ativo');
+
+  const cliente = getClientes().find(c => c.email === email && c.senha === senha);
+  if (!cliente) {
+    erro.textContent = 'E-mail ou senha incorretos.';
+    erro.classList.add('ativo');
+    return;
+  }
+
+  sessionStorage.setItem('site_logado', '1');
+  sessionStorage.setItem('site_nome', cliente.nome);
+  sessionStorage.setItem('site_email', cliente.email);
+  erro.classList.remove('ativo');
+  document.body.classList.remove('nao-logado');
+  atualizarSaudacao();
+}
+
+function sairDoSite() {
+  sessionStorage.removeItem('site_logado');
+  sessionStorage.removeItem('site_nome');
+  sessionStorage.removeItem('site_email');
+  document.body.classList.add('nao-logado');
+  document.body.classList.remove('mostrando-cadastro');
+  document.getElementById('site-senha').value = '';
+  document.getElementById('login-site-erro').classList.remove('ativo');
+  document.getElementById('login-site-sucesso').classList.remove('ativo');
+  window.scrollTo({ top: 0 });
+}
+
+function atualizarSaudacao() {
+  const nome = sessionStorage.getItem('site_nome');
+  const el = document.getElementById('saudacao-usuario');
+  if (el && nome) el.textContent = '👋 ' + nome.split(' ')[0];
+}
+
+// Enter nos campos
+document.getElementById('site-senha').addEventListener('keypress', e => {
+  if (e.key === 'Enter') entrarNoSite();
+});
+document.getElementById('cad-senha2').addEventListener('keypress', e => {
+  if (e.key === 'Enter') cadastrarCliente();
+});
+
+// Auto-login
+if (sessionStorage.getItem('site_logado') === '1') {
+  document.body.classList.remove('nao-logado');
+  setTimeout(atualizarSaudacao, 0);
+}
+
+/* ================================================================
+   NAVEGAÇÃO DO SITE
+================================================================ */
+function mostrarPagina(nome) {
+  document.querySelectorAll('.pagina').forEach(p => p.classList.remove('ativa'));
+  document.getElementById('pagina-' + nome).classList.add('ativa');
+  document.querySelectorAll('.link-menu').forEach(l => l.classList.remove('ativo'));
+  const link = document.querySelector(`.link-menu[data-pagina="${nome}"]`);
+  if (link) link.classList.add('ativo');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (nome === 'adocao') renderizarGaleria(getCaesPublicos());
+  if (nome === 'inicio') animarContadores();
+}
+
+function irParaDoacao() {
+  mostrarPagina('inicio');
+  setTimeout(() => {
+    document.getElementById('doar').scrollIntoView({ behavior: 'smooth' });
+  }, 100);
+}
+
+/* ================================================================
+   CONTADORES
+================================================================ */
+function animarContadores() {
+  document.querySelectorAll('.counter').forEach(contador => {
+    const alvo = +contador.dataset.target;
+    let atual = 0;
+    const incremento = alvo / 80;
+    const atualizar = () => {
+      atual += incremento;
+      if (atual < alvo) {
+        contador.textContent = Math.ceil(atual).toLocaleString('pt-BR');
+        requestAnimationFrame(atualizar);
+      } else {
+        contador.textContent = alvo.toLocaleString('pt-BR');
+      }
+    };
+    atualizar();
+  });
+}
+
+/* ================================================================
+   DOAÇÕES
+================================================================ */
+document.querySelectorAll('.valor').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.valor').forEach(b => b.classList.remove('selecionado'));
+    btn.classList.add('selecionado');
+    const doacoes = JSON.parse(localStorage.getItem('admin_doacoes') || '[]');
+    const doador = sessionStorage.getItem('site_nome') || 'Via site';
+    doacoes.push({ valor: Number(btn.dataset.valor), data: new Date().toISOString(), doador });
+    localStorage.setItem('admin_doacoes', JSON.stringify(doacoes));
+    toast(`Obrigado! Você escolheu doar R$ ${btn.dataset.valor}. Use o PIX acima 💛`);
+  });
+});
+
+/* ================================================================
+   DADOS DOS CÃES
+================================================================ */
+const caesPadrao = [
+  { id: 1, nome: 'Mel',   porte: 'Pequeno', idade: 'Filhote', status: 'disponivel', img: 'https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=400', desc: 'Dócil, brincalhona e adora colo.' },
+  { id: 2, nome: 'Thor',  porte: 'Grande',  idade: 'Adulto',  status: 'disponivel', img: 'https://images.unsplash.com/photo-1568572933382-74d440642117?w=400', desc: 'Protetor e muito companheiro.' },
+  { id: 3, nome: 'Luna',  porte: 'Médio',   idade: 'Adulto',  status: 'disponivel', img: 'https://images.unsplash.com/photo-1518717758536-85ae29035b6d?w=400', desc: 'Calma, ideal para apartamento.' },
+  { id: 4, nome: 'Bob',   porte: 'Médio',   idade: 'Filhote', status: 'disponivel', img: 'https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=400', desc: 'Cheio de energia e amor.' },
+  { id: 5, nome: 'Nina',  porte: 'Pequeno', idade: 'Idoso',   status: 'disponivel', img: 'https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=400', desc: 'Muito carinhosa, busca um lar tranquilo.' },
+  { id: 6, nome: 'Rex',   porte: 'Grande',  idade: 'Adulto',  status: 'disponivel', img: 'https://images.unsplash.com/photo-1477884213360-7e9d7dcc1e48?w=400', desc: 'Obediente e ótimo com crianças.' },
+  { id: 7, nome: 'Frida', porte: 'Pequeno', idade: 'Adulto',  status: 'disponivel', img: 'https://images.unsplash.com/photo-1591160690555-5debfba289f0?w=400', desc: 'Independente e muito esperta.' },
+  { id: 8, nome: 'Simba', porte: 'Médio',   idade: 'Filhote', status: 'disponivel', img: 'https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?w=400', desc: 'Curioso e brincalhão.' },
+];
+
+function getCaes() {
+  const raw = localStorage.getItem('admin_caes');
+  if (raw) return JSON.parse(raw);
+  localStorage.setItem('admin_caes', JSON.stringify(caesPadrao));
+  return caesPadrao;
+}
+function setCaes(lista) { localStorage.setItem('admin_caes', JSON.stringify(lista)); }
+function getCaesPublicos() { return getCaes().filter(c => c.status === 'disponivel'); }
+
+function getDenuncias() {
+  return JSON.parse(localStorage.getItem('admin_denuncias') || localStorage.getItem('denuncias') || '[]');
+}
+function getDoacoes() { return JSON.parse(localStorage.getItem('admin_doacoes') || '[]'); }
+function getConfig() {
+  return JSON.parse(localStorage.getItem('admin_config') || '{"pix":"contato@patinhasdobem.org","whats":"5511999999999","email":"contato@patinhasdobem.org"}');
+}
+
+/* ================================================================
+   GALERIA PÚBLICA
+================================================================ */
+const galeria = document.getElementById('galeria');
+const busca = document.getElementById('busca');
+const filtroPorte = document.getElementById('filtro-porte');
+const filtroIdade = document.getElementById('filtro-idade');
+
+function renderizarGaleria(lista) {
+  if (!galeria) return;
+  galeria.innerHTML = lista.length
+    ? lista.map(c => `
+      <div class="cao-card" onclick="abrirModal(${c.id})">
+        <img src="${c.img}" alt="${c.nome}">
+        <div class="cao-info">
+          <h3>${c.nome}</h3>
+          <div class="tags">
+            <span class="tag">${c.porte}</span>
+            <span class="tag">${c.idade}</span>
+          </div>
+        </div>
+      </div>
+    `).join('')
+    : '<p style="text-align:center;grid-column:1/-1;color:#666">Nenhum cão encontrado 😢</p>';
+}
+
+function filtrarCaes() {
+  const termo = busca.value.toLowerCase();
+  const porte = filtroPorte.value;
+  const idade = filtroIdade.value;
+  const resultado = getCaesPublicos().filter(c =>
+    c.nome.toLowerCase().includes(termo) &&
+    (porte === '' || c.porte === porte) &&
+    (idade === '' || c.idade === idade)
+  );
+  renderizarGaleria(resultado);
+}
+
+if (busca) busca.addEventListener('input', filtrarCaes);
+if (filtroPorte) filtroPorte.addEventListener('change', filtrarCaes);
+if (filtroIdade) filtroIdade.addEventListener('change', filtrarCaes);
+
+/* ================================================================
+   MODAL DE ADOÇÃO
+================================================================ */
+function abrirModal(id) {
+  const cao = getCaes().find(c => c.id === id);
+  const cfg = getConfig();
+  document.getElementById('modal-img').src = cao.img;
+  document.getElementById('modal-nome').textContent = cao.nome;
+  document.getElementById('modal-info').textContent = `${cao.porte} • ${cao.idade}`;
+  document.getElementById('modal-desc').textContent = cao.desc;
+  document.getElementById('modal-adotar').href =
+    `https://wa.me/${cfg.whats}?text=Quero adotar o ${cao.nome}!`;
+  document.getElementById('modal').classList.add('ativo');
+}
+function fecharModal() { document.getElementById('modal').classList.remove('ativo'); }
+document.getElementById('modal').addEventListener('click', e => {
+  if (e.target.id === 'modal') fecharModal();
+});
+
+/* ================================================================
+   FORMULÁRIO DE DENÚNCIA
+================================================================ */
+const form = document.getElementById('form-denuncia');
+const sucesso = document.getElementById('mensagem-sucesso');
+
+document.getElementById('telefone').addEventListener('input', e => {
+  let v = e.target.value.replace(/\D/g, '').slice(0, 11);
+  v = v.replace(/(\d{2})(\d)/, '($1) $2');
+  v = v.replace(/(\d{5})(\d)/, '$1-$2');
+  e.target.value = v;
+});
+
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const dados = {
+    nome: form.nome.value.trim(),
+    telefone: form.telefone.value.trim(),
+    local: form.local.value.trim(),
+    situacao: form.situacao.value,
+    descricao: form.descricao.value.trim(),
+    data: new Date().toISOString(),
+  };
+  if (dados.nome.length < 3) return alert('Informe seu nome completo.');
+  if (dados.telefone.length < 14) return alert('Telefone inválido.');
+  if (dados.descricao.length < 15) return alert('Descreva melhor a situação.');
+
+  const denuncias = getDenuncias();
+  denuncias.push(dados);
+  localStorage.setItem('admin_denuncias', JSON.stringify(denuncias));
+  localStorage.setItem('denuncias', JSON.stringify(denuncias));
+
+  form.style.display = 'none';
+  sucesso.style.display = 'block';
+  sucesso.scrollIntoView({ behavior: 'smooth' });
+});
+
+function novaDenuncia() {
+  form.reset();
+  form.style.display = 'block';
+  sucesso.style.display = 'none';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ================================================================
+   ADMIN — LOGIN E NAVEGAÇÃO
+================================================================ */
+const CREDENCIAIS = { usuario: 'admin', senha: 'patinhas123' };
+
+function abrirAdminLogin() {
+  document.body.classList.add('modo-admin');
+  document.body.classList.remove('nao-logado');
+  document.body.classList.remove('mostrando-cadastro');
+  if (sessionStorage.getItem('admin_logado') === '1') {
+    document.getElementById('tela-login-admin').style.display = 'none';
+    document.getElementById('painel-admin').classList.add('ativo');
+    document.getElementById('nome-usuario').textContent = sessionStorage.getItem('admin_nome') || 'admin';
+    carregarTudoAdmin();
+  } else {
+    document.getElementById('tela-login-admin').style.display = 'flex';
+    document.getElementById('painel-admin').classList.remove('ativo');
+  }
+  window.scrollTo({ top: 0 });
+}
+
+function fecharAdmin() {
+  document.body.classList.remove('modo-admin');
+  if (sessionStorage.getItem('site_logado') !== '1') {
+    document.body.classList.add('nao-logado');
+  }
+}
+
+function fazerLogin() {
+  const user = document.getElementById('login-user').value.trim();
+  const pass = document.getElementById('login-pass').value;
+  const erro = document.getElementById('login-erro');
+
+  if (user === CREDENCIAIS.usuario && pass === CREDENCIAIS.senha) {
+    sessionStorage.setItem('admin_logado', '1');
+    sessionStorage.setItem('admin_nome', user);
+    erro.classList.remove('ativo');
+    document.getElementById('tela-login-admin').style.display = 'none';
+    document.getElementById('painel-admin').classList.add('ativo');
+    document.getElementById('nome-usuario').textContent = user;
+    carregarTudoAdmin();
+  } else {
+    erro.classList.add('ativo');
+  }
+}
+
+function sairAdmin() {
+  sessionStorage.removeItem('admin_logado');
+  sessionStorage.removeItem('admin_nome');
+  fecharAdmin();
+}
+
+document.getElementById('login-pass').addEventListener('keypress', e => {
+  if (e.key === 'Enter') fazerLogin();
+});
+
+function mostrarSecao(nome) {
+  document.querySelectorAll('.secao-admin').forEach(s => s.classList.remove('ativa'));
+  document.getElementById('secao-' + nome).classList.add('ativa');
+  document.querySelectorAll('.link-admin').forEach(l => l.classList.remove('ativo'));
+  document.querySelector(`.link-admin[data-secao="${nome}"]`).classList.add('ativo');
+  const titulos = { dashboard: 'Dashboard', caes: 'Cães', denuncias: 'Denúncias', clientes: 'Clientes', doacoes: 'Doações', config: 'Configurações' };
+  document.getElementById('titulo-secao').textContent = titulos[nome];
+  document.getElementById('sidebar').classList.remove('aberta');
+}
+
+function toggleMenu() {
+  document.getElementById('sidebar').classList.toggle('aberta');
+}
+
+/* ================================================================
+   ADMIN — RENDER
+================================================================ */
+function carregarTudoAdmin() {
+  carregarDashboard();
+  renderizarCaesAdmin();
+  renderizarDenuncias();
+  renderizarClientes();
+  renderizarDoacoes();
+  carregarConfig();
+}
+
+function carregarDashboard() {
+  const caes = getCaes();
+  const den = getDenuncias();
+  const doacoes = getDoacoes();
+  const clientes = getClientes();
+  const totalDoado = doacoes.reduce((s, d) => s + (Number(d.valor) || 0), 0);
+
+  document.getElementById('stat-caes').textContent = caes.length;
+  document.getElementById('stat-disponiveis').textContent = caes.filter(c => c.status === 'disponivel').length;
+  document.getElementById('stat-denuncias').textContent = den.length;
+  document.getElementById('stat-clientes').textContent = clientes.length;
+  document.getElementById('stat-doacoes').textContent = 'R$ ' + totalDoado.toLocaleString('pt-BR');
+
+  const div = document.getElementById('ultimas-denuncias');
+  const ultimas = den.slice(-3).reverse();
+  div.innerHTML = ultimas.length
+    ? `<table><thead><tr><th>Nome</th><th>Local</th><th>Situação</th><th>Data</th></tr></thead><tbody>${
+        ultimas.map(d => `<tr>
+          <td>${d.nome}</td>
+          <td>${d.local}</td>
+          <td><span class="badge badge-urgente">${d.situacao}</span></td>
+          <td>${new Date(d.data).toLocaleDateString('pt-BR')}</td>
+        </tr>`).join('')
+      }</tbody></table>`
+    : `<div class="vazio"><span class="icone">📭</span>Nenhuma denúncia ainda.</div>`;
+}
+
+function renderizarCaesAdmin() {
+  const caes = getCaes();
+  const div = document.getElementById('tabela-caes');
+  if (!caes.length) {
+    div.innerHTML = `<div class="vazio"><span class="icone">🐕</span>Nenhum cão cadastrado.</div>`;
+    return;
+  }
+  div.innerHTML = `<table><thead><tr>
+    <th>Foto</th><th>Nome</th><th>Porte</th><th>Idade</th><th>Status</th><th>Ações</th>
+  </tr></thead><tbody>${
+    caes.map(c => `<tr>
+      <td><img src="${c.img}" alt="${c.nome}" onerror="this.src='https://via.placeholder.com/50'"></td>
+      <td><strong>${c.nome}</strong></td>
+      <td>${c.porte}</td>
+      <td>${c.idade}</td>
+      <td>${badgeStatus(c.status)}</td>
+      <td>
+        <button class="btn-admin btn-cinza btn-sm" onclick="editarCao(${c.id})">✏️</button>
+        <button class="btn-admin btn-perigo btn-sm" onclick="excluirCao(${c.id})">🗑️</button>
+      </td>
+    </tr>`).join('')
+  }</tbody></table>`;
+}
+
+function badgeStatus(s) {
+  const map = {
+    disponivel: '<span class="badge badge-ok">Disponível</span>',
+    adotado: '<span class="badge badge-adotado">Adotado</span>',
+    tratamento: '<span class="badge badge-pendente">Em tratamento</span>',
+  };
+  return map[s] || s;
+}
+
+function renderizarDenuncias() {
+  const den = getDenuncias();
+  const div = document.getElementById('tabela-denuncias');
+  if (!den.length) {
+    div.innerHTML = `<div class="vazio"><span class="icone">📭</span>Nenhuma denúncia recebida.</div>`;
+    return;
+  }
+  div.innerHTML = `<table><thead><tr>
+    <th>Data</th><th>Nome</th><th>Telefone</th><th>Local</th><th>Situação</th><th>Descrição</th><th>Ações</th>
+  </tr></thead><tbody>${
+    den.slice().reverse().map((d, i) => `<tr>
+      <td>${new Date(d.data).toLocaleDateString('pt-BR')}</td>
+      <td>${d.nome}</td>
+      <td>${d.telefone}</td>
+      <td>${d.local}</td>
+      <td><span class="badge badge-urgente">${d.situacao}</span></td>
+      <td style="max-width:200px;font-size:.8rem">${(d.descricao || '').slice(0, 80)}...</td>
+      <td><button class="btn-admin btn-perigo btn-sm" onclick="excluirDenuncia(${den.length - 1 - i})">🗑️</button></td>
+    </tr>`).join('')
+  }</tbody></table>`;
+}
+
+function renderizarClientes() {
+  const lista = getClientes();
+  const div = document.getElementById('tabela-clientes');
+  if (!lista.length) {
+    div.innerHTML = `<div class="vazio"><span class="icone">👥</span>Nenhum cliente cadastrado ainda.</div>`;
+    return;
+  }
+  div.innerHTML = `<table><thead><tr>
+    <th>Nome</th><th>E-mail</th><th>Telefone</th><th>Cadastro</th><th>Ações</th>
+  </tr></thead><tbody>${
+    lista.slice().reverse().map(c => `<tr>
+      <td><strong>${c.nome}</strong></td>
+      <td>${c.email}</td>
+      <td>${c.telefone || '—'}</td>
+      <td>${new Date(c.data).toLocaleDateString('pt-BR')}</td>
+      <td><button class="btn-admin btn-perigo btn-sm" onclick="excluirCliente(${c.id})">🗑️</button></td>
+    </tr>`).join('')
+  }</tbody></table>`;
+}
+
+function renderizarDoacoes() {
+  const doacoes = getDoacoes();
+  const div = document.getElementById('tabela-doacoes');
+  if (!doacoes.length) {
+    div.innerHTML = `<div class="vazio"><span class="icone">💰</span>Nenhuma doação registrada ainda.</div>`;
+    return;
+  }
+  div.innerHTML = `<table><thead><tr><th>Data</th><th>Valor</th><th>Doador</th></tr></thead><tbody>${
+    doacoes.slice().reverse().map(d => `<tr>
+      <td>${new Date(d.data).toLocaleString('pt-BR')}</td>
+      <td><strong>R$ ${Number(d.valor).toFixed(2)}</strong></td>
+      <td>${d.doador || 'Anônimo'}</td>
+    </tr>`).join('')
+  }</tbody></table>`;
+}
+
+/* ================================================================
+   ADMIN — CRUD CÃES
+================================================================ */
+function abrirModalCao(id = null) {
+  document.getElementById('modal-cao-titulo').textContent = id ? 'Editar cão' : 'Novo cão';
+  document.getElementById('cao-id').value = id || '';
+  if (id) {
+    const c = getCaes().find(x => x.id === id);
+    document.getElementById('cao-nome').value = c.nome;
+    document.getElementById('cao-porte').value = c.porte;
+    document.getElementById('cao-idade').value = c.idade;
+    document.getElementById('cao-status').value = c.status || 'disponivel';
+    document.getElementById('cao-img').value = c.img;
+    document.getElementById('cao-desc').value = c.desc;
+  } else {
+    ['cao-nome','cao-img','cao-desc'].forEach(k => document.getElementById(k).value = '');
+    document.getElementById('cao-porte').value = 'Pequeno';
+    document.getElementById('cao-idade').value = 'Filhote';
+    document.getElementById('cao-status').value = 'disponivel';
+  }
+  document.getElementById('modal-cao').classList.add('ativo');
+}
+function fecharModalCao() { document.getElementById('modal-cao').classList.remove('ativo'); }
+
+function salvarCao() {
+  const id = document.getElementById('cao-id').value;
+  const dados = {
+    nome: document.getElementById('cao-nome').value.trim(),
+    porte: document.getElementById('cao-porte').value,
+    idade: document.getElementById('cao-idade').value,
+    status: document.getElementById('cao-status').value,
+    img: document.getElementById('cao-img').value.trim() || 'https://via.placeholder.com/400',
+    desc: document.getElementById('cao-desc').value.trim(),
+  };
+  if (!dados.nome) return toast('Informe o nome do cão.', true);
+
+  let caes = getCaes();
+  if (id) {
+    const idx = caes.findIndex(c => c.id == id);
+    caes[idx] = { ...caes[idx], ...dados };
+    toast('Cão atualizado!');
+  } else {
+    const novoId = caes.length ? Math.max(...caes.map(c => c.id)) + 1 : 1;
+    caes.push({ id: novoId, ...dados });
+    toast('Cão cadastrado!');
+  }
+  setCaes(caes);
+  fecharModalCao();
+  renderizarCaesAdmin();
+  carregarDashboard();
+}
+
+function editarCao(id) { abrirModalCao(id); }
+
+function excluirCao(id) {
+  if (!confirm('Excluir este cão?')) return;
+  setCaes(getCaes().filter(c => c.id !== id));
+  renderizarCaesAdmin();
+  carregarDashboard();
+  toast('Cão excluído.');
+}
+
+/* ================================================================
+   ADMIN — DENÚNCIAS / CLIENTES / DOAÇÕES
+================================================================ */
+function excluirDenuncia(index) {
+  if (!confirm('Excluir esta denúncia?')) return;
+  const den = getDenuncias();
+  den.splice(index, 1);
+  localStorage.setItem('admin_denuncias', JSON.stringify(den));
+  localStorage.setItem('denuncias', JSON.stringify(den));
+  renderizarDenuncias();
+  carregarDashboard();
+  toast('Denúncia removida.');
+}
+
+function limparDenuncias() {
+  if (!confirm('Apagar TODAS as denúncias?')) return;
+  localStorage.removeItem('admin_denuncias');
+  localStorage.removeItem('denuncias');
+  renderizarDenuncias();
+  carregarDashboard();
+  toast('Denúncias apagadas.');
+}
+
+function excluirCliente(id) {
+  if (!confirm('Excluir este cliente?')) return;
+  setClientes(getClientes().filter(c => c.id !== id));
+  renderizarClientes();
+  carregarDashboard();
+  toast('Cliente removido.');
+}
+
+function limparClientes() {
+  if (!confirm('Apagar TODOS os clientes?')) return;
+  localStorage.removeItem(KEY_CLIENTES);
+  renderizarClientes();
+  carregarDashboard();
+  toast('Clientes apagados.');
+}
+
+function limparDoacoes() {
+  if (!confirm('Apagar TODAS as doações?')) return;
+  localStorage.removeItem('admin_doacoes');
+  renderizarDoacoes();
+  carregarDashboard();
+  toast('Doações apagadas.');
+}
+
+/* ================================================================
+   ADMIN — CONFIG
+================================================================ */
+function carregarConfig() {
+  const cfg = getConfig();
+  document.getElementById('cfg-pix').value = cfg.pix || '';
+  document.getElementById('cfg-whats').value = cfg.whats || '';
+  document.getElementById('cfg-email').value = cfg.email || '';
+}
+function salvarConfig() {
+  const cfg = {
+    pix: document.getElementById('cfg-pix').value.trim(),
+    whats: document.getElementById('cfg-whats').value.trim(),
+    email: document.getElementById('cfg-email').value.trim(),
+  };
+  localStorage.setItem('admin_config', JSON.stringify(cfg));
+  toast('Configurações salvas!');
+}
+function resetarTudo() {
+  if (!confirm('⚠️ Isso apagará TODOS os dados (cães, denúncias, clientes, doações, config). Continuar?')) return;
+  ['admin_caes','admin_denuncias','admin_doacoes','admin_config','denuncias', KEY_CLIENTES].forEach(k => localStorage.removeItem(k));
+  toast('Todos os dados foram apagados.');
+  carregarTudoAdmin();
+}
+
+/* ================================================================
+   TOAST
+================================================================ */
+let toastTimer;
+function toast(msg, erro = false) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.toggle('erro', erro);
+  el.classList.add('ativo');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('ativo'), 3000);
+}
+
+/* ================================================================
+   INICIALIZAÇÃO
+================================================================ */
+document.addEventListener('DOMContentLoaded', () => {
+  renderizarGaleria(getCaesPublicos());
+  animarContadores();
+  getCaes();
+});
+</script>
+
+</body>
+</html>
